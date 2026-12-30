@@ -12,12 +12,16 @@
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  U["Users & Admins<br/>(Web Panel)"] --> W["PHP Web Portal<br/>(login, register, home, admincp)"]
-  L["Desktop Loader<br/>(3t3rn Client)"] --> API["Loader API<br/>(softloader/*.php)"]
-  W --> DB[("MySQL Database<br/>(3t3rn)")]
-  API --> DB
+```text
+┌──────────────────────────┐     ┌─────────────────────────────────┐
+│     Users & Admins       │ ──► │         PHP Web Portal          │ ──┐
+│       (Web Panel)        │     │ login · register · home · admin │   │
+└──────────────────────────┘     └─────────────────────────────────┘   ▼
+                                                                ┌──────────────┐
+┌──────────────────────────┐     ┌─────────────────────────────────┐  │    MySQL     │
+│      Desktop Loader      │ ──► │           Loader API            │─►│   Database   │
+│      (3t3rn Client)      │     │        (softloader/*.php)       │  │   (3t3rn)    │
+└──────────────────────────┘     └─────────────────────────────────┘  └──────────────┘
 ```
 
 ---
